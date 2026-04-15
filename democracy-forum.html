@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Democracy Forum — Voices for Freedom</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf8f3;
+    --surface: #ffffff;
+    --ink: #1a1a18;
+    --ink-light: #5a5a52;
+    --ink-lighter: #9a9a8e;
+    --rule: #ddddd0;
+    --red: #b5281c;
+    --red-light: #f5e8e6;
+    --blue: #1b3f7a;
+    --blue-light: #e8edf5;
+    --gold: #c4922a;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★';
+    position: absolute;
+    top: 10px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 8px;
+    opacity: 0.25;
+  }
+  .masthead-date {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    opacity: 0.6;
+    margin-bottom: 1rem;
+  }
+  .masthead h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+  .masthead-tagline {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 1rem;
+    opacity: 0.75;
+    margin-bottom: 1.5rem;
+  }
+  .masthead-rule {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 1.5rem;
+  }
+  .masthead-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .masthead-nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .masthead-nav a:hover { color: white; }
+
+  /* ALERT BANNER */
+  .alert-banner {
+    background: var(--red);
+    color: white;
+    text-align: center;
+    padding: 10px 1rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .alert-banner strong { color: var(--gold); }
+
+  /* LAYOUT */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+  }
+
+  /* FEATURE */
+  .feature {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .feature-label {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    margin-bottom: 1rem;
+  }
+  .feature h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .feature-deck {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-light);
+    border-left: 3px solid var(--gold);
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .byline {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-lighter);
+    margin-bottom: 1.5rem;
+  }
+  .byline strong { color: var(--blue); }
+  .feature p {
+    font-size: 0.95rem;
+    color: var(--ink-light);
+    margin-bottom: 1rem;
+  }
+  .read-more {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    padding: 9px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .read-more:hover { background: var(--red); }
+
+  /* STORIES GRID */
+  .stories-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-lighter);
+    border-top: 2px solid var(--ink);
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .stories-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .stories-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .story-card {
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .story-card:hover { border-top-color: var(--red); }
+  .story-country {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .story-card h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .story-card p {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* SIDEBAR */
+  .sidebar {}
+  .sidebar-section {
+    border-top: 2px solid var(--ink);
+    padding-top: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .sidebar-section h3 {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-lighter);
+    margin-bottom: 1rem;
+  }
+
+  /* DEFINITION BOX */
+  .definition-box {
+    background: var(--blue-light);
+    border-left: 4px solid var(--blue);
+    padding: 1.5rem;
+  }
+  .definition-box h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--blue);
+  }
+  .definition-box p {
+    font-size: 0.875rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  /* TESTIMONY */
+  .testimony-feed { display: flex; flex-direction: column; gap: 1px; }
+  .testimony-item {
+    background: var(--surface);
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .testimony-item:hover { border-color: var(--blue); }
+  .testimony-flag {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .testimony-item p {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+  .testimony-meta {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: var(--ink-lighter);
+  }
+
+  /* SUBMIT */
+  .submit-box {
+    background: var(--red);
+    color: white;
+    padding: 1.5rem;
+  }
+  .submit-box h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .submit-box p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .submit-box button {
+    background: white;
+    color: var(--red);
+    border: none;
+    padding: 9px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    width: 100%;
+  }
+  .submit-box button:hover { opacity: 0.9; }
+
+  /* INDEX */
+  .index-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .index-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.85rem;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .index-list li:last-child { border-bottom: none; }
+  .index-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .index-list a {
+    color: var(--blue);
+    text-decoration: none;
+    font-family: 'Libre Baskerville', serif;
+    line-height: 1.5;
+  }
+  .index-list a:hover { text-decoration: underline; }
+
+  /* PRINCIPLES */
+  .principles { background: var(--blue); color: white; padding: 4rem 1.5rem; text-align: center; }
+  .principles h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+  }
+  .principles-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: left;
+  }
+  .principle h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--gold);
+  }
+  .principle p { font-size: 0.875rem; opacity: 0.8; line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  footer p { font-size: 12px; line-height: 1.8; }
+  footer a { color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 768px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .stories-grid { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-date">Democracy Forum · Est. 2024 · Open to All</div>
+  <h1>Democracy Forum</h1>
+  <div class="masthead-tagline">What it is. Why it matters. What it's like to lose it.</div>
+  <div class="masthead-rule"></div>
+  <ul class="masthead-nav">
+    <li><a href="#">What is Democracy?</a></li>
+    <li><a href="#">Testimonies</a></li>
+    <li><a href="#">Authoritarianism</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="#">Submit Your Story</a></li>
+  </ul>
+</div>
+
+<div class="alert-banner">
+  <strong>LIVE:</strong> Testimonies from 63 countries collected · 1,847 members sharing experiences ·
+  <strong>Your story matters.</strong>
+</div>
+
+<div class="container">
+  <div class="main-grid">
+    <main>
+      <div class="feature">
+        <div class="feature-label">Featured Essay</div>
+        <h2>What Democracy Actually Means — And Why the Difference Matters</h2>
+        <div class="feature-deck">Democracy is not simply voting. It is a system of structures, rights, and norms that protect individual dignity and collective self-governance.</div>
+        <div class="byline">By <strong>Forum Editors</strong> · Introduction to Democratic Theory</div>
+        <p>Democracy, from the Greek <em>dēmos</em> (people) and <em>kratos</em> (rule), is far more than periodic elections. It encompasses the rule of law, separation of powers, protection of minority rights, freedom of press and assembly, and independent judiciaries.</p>
+        <p>Many regimes hold elections while systematically dismantling every other democratic institution. Understanding these distinctions is the first step toward defending freedom — especially when it is under threat from within.</p>
+        <a href="#" class="read-more">Read the full essay →</a>
+      </div>
+
+      <div class="stories-label">Voices from around the world</div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-country">🇷🇺 Russia</div>
+          <h3>"I watched my newspaper shut down overnight"</h3>
+          <p>A journalist from Moscow describes the incremental silencing of independent media — each step small enough to ignore, until suddenly nothing remained.</p>
+        </div>
+        <div class="story-card">
+          <div class="story-country">🇻🇪 Venezuela</div>
+          <h3>When the rule of law became a performance</h3>
+          <p>A lawyer recounts how courts became instruments of political control, prosecuting dissidents while protecting loyalists under the same statutes.</p>
+        </div>
+        <div class="story-card">
+          <div class="story-country">🇧🇾 Belarus</div>
+          <h3>Arrested for a white flower on my windowsill</h3>
+          <p>After 2020's disputed elections, even symbols of protest became criminal. A Minsk resident recalls what ordinary life looked like under sudden crackdown.</p>
+        </div>
+        <div class="story-card">
+          <div class="story-country">🇭🇺 Hungary</div>
+          <h3>The slow hollowing of institutions</h3>
+          <p>A political scientist tracks how democratic backsliding often looks legal — using constitutional mechanisms to dismantle constitutional protections.</p>
+        </div>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>What is democracy?</h3>
+        <div class="definition-box">
+          <h4>Core Elements</h4>
+          <p>Free and fair elections · Rule of law · Separation of powers · Free press · Protection of minority rights · Independent judiciary · Civil liberties and freedoms</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Recent testimonies</h3>
+        <div class="testimony-feed">
+          <div class="testimony-item">
+            <div class="testimony-flag">🇮🇷</div>
+            <p>"The most frightening thing was when my colleagues stopped talking about politics. Not from agreement — from fear."</p>
+            <div class="testimony-meta">Iran · Submitted anonymously</div>
+          </div>
+          <div class="testimony-item">
+            <div class="testimony-flag">🇹🇷</div>
+            <p>"We voted. We protested. We used every legal avenue. Then we watched the results be ignored."</p>
+            <div class="testimony-meta">Turkey · University lecturer</div>
+          </div>
+          <div class="testimony-item">
+            <div class="testimony-flag">🇨🇳</div>
+            <p>"The hardest part was explaining to my son why we had to leave everything behind."</p>
+            <div class="testimony-meta">China · Name withheld</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section" style="border-top: none;">
+        <div class="submit-box">
+          <h3>Share your experience</h3>
+          <p>Have you lived under authoritarianism, experienced democratic backsliding, or fled repression? Your account matters. All submissions can be anonymous.</p>
+          <button>Submit Your Story</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Discuss & learn</h3>
+        <ul class="index-list">
+          <li><div class="index-dot"></div><a href="#">Types of authoritarianism explained</a></li>
+          <li><div class="index-dot"></div><a href="#">The warning signs of democratic erosion</a></li>
+          <li><div class="index-dot"></div><a href="#">Comparative democracy — global rankings</a></li>
+          <li><div class="index-dot"></div><a href="#">How populism differs from democracy</a></li>
+          <li><div class="index-dot"></div><a href="#">Civil society and its role in freedom</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="principles">
+  <h2>Our Foundation</h2>
+  <div class="principles-grid">
+    <div class="principle">
+      <h4>Non-partisan</h4>
+      <p>Democracy is not left or right. This forum defends democratic institutions and processes regardless of political ideology, and welcomes voices from across the spectrum.</p>
+    </div>
+    <div class="principle">
+      <h4>Safety first</h4>
+      <p>All testimonies from repressive contexts can be submitted anonymously. We use secure submission channels and do not collect identifying metadata from vulnerable contributors.</p>
+    </div>
+    <div class="principle">
+      <h4>Education as resistance</h4>
+      <p>Understanding what democracy is — and what threatens it — is itself a political act. We provide resources, definitions, and analysis accessible to all.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Democracy Forum · A non-partisan educational space for democratic values and civic engagement<br>
+  All testimonies published with consent. Anonymous submissions welcome.<br>
+  <a href="#">About</a> · <a href="#">Privacy</a> · <a href="#">Secure submission guide</a> · <a href="#">Contact</a></p>
+</footer>
+
+</body>
+</html>
